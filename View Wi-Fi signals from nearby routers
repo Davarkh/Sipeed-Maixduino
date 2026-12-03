@@ -1,0 +1,35 @@
+import network
+from fpioa_manager import fm
+
+print("CONFIGURING ESP32")
+
+# Pins Control
+fm.register(25, fm.fpioa.GPIOHS10)
+fm.register(8, fm.fpioa.GPIOHS11)
+fm.register(9, fm.fpioa.GPIOHS12)
+
+# Pins of SPI
+fm.register(28, fm.fpioa.GPIOHS13)
+fm.register(26, fm.fpioa.GPIOHS14)
+fm.register(27, fm.fpioa.GPIOHS15)
+
+# Make to connect ESP32
+nic = network.ESP32_SPI(
+    cs=fm.fpioa.GPIOHS10,
+    rst=fm.fpioa.GPIOHS11,
+    rdy=fm.fpioa.GPIOHS12,
+    mosi=fm.fpioa.GPIOHS13,
+    miso=fm.fpioa.GPIOHS14,
+    sclk=fm.fpioa.GPIOHS15
+)
+
+print("ESP32 READY")
+print("SCANNING WIFI...")
+
+wifi_list = nic.scan()
+
+print("WIFI NETWORKS:")
+for item in wifi_list:
+    print(item)
+
+print("SCAN FINISHED")
